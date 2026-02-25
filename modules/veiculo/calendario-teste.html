@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Calendário uniforme (7 colunas)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+
+<style>
+  /* Container do calendário */
+  #cal-panel { background:#fff; border:1px solid #dee2e6; border-radius: .5rem; } /* [file:2] */
+
+  /* Cabeçalho e navegação */
+  #cal-head { padding: .75rem .75rem 0; } /* [file:2] */
+  #cal-month { font-weight:600; } /* [file:2] */
+
+  /* Grid: 7 colunas fixas, altura uniforme por linha */
+  #cal-grid {
+    display: grid !important;
+    grid-template-columns: repeat(7, 1fr) !important;
+    grid-auto-rows: var(--cal-row-h, 112px); /* altura por linha (ajustável) */ /* [file:2] */
+    border-top:1px solid #dee2e6;
+    border-left:1px solid #dee2e6;
+  } /* [file:2] */
+
+  /* Cabeçalho dos dias (Dom..Sáb) */
+  #cal-weekdays {
+    display: grid !important;
+    grid-template-columns: repeat(7, 1fr) !important;
+    gap: 0;
+    margin: .5rem .75rem;
+  } /* [file:2] */
+
+  #cal-weekdays div {
+    text-align:center;
+    font-weight:600;
+    font-size: .9rem;
+  } /* [file:2] */
+
+  /* Células do mês */
+  .cal-cell {
+    border-right:1px solid #dee2e6;
+    border-bottom:1px solid #dee2e6;
+    padding: 6px;
+    display:flex;
+    flex-direction:column;
+    min-width:0; /* permite truncamento */ /* [file:2] */
+  } /* [file:2] */
+
+  /* Topo da célula com o número do dia */
+  .cal-daynum {
+    font-weight:600;
+    line-height:1;
+    margin-bottom: 4px;
+    font-size: 0.95rem;
+    white-space:nowrap;
+  } /* [file:2] */
+
+  /* Área de conteúdo que pode rolar se necessário */
+  .cal-body {
+    overflow: hidden;            /* padrão: sem barra, com clamp */ /* [file:2] */
+    display:flex;
+    flex-direction:column;
+    gap: 4px;
+  } /* [file:2] */
+
+  /* Itens de conteúdo (badges, textos) compactos */
+  .cal-item {
+    font-size: 0.78rem;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  } /* [file:1] */
+
+  .badge { font-size: .72rem; line-height:1; } /* compacta badge */ /* [file:1] */
+
+  /* Estado “vazio” fica com altura igual porque a célula tem altura fixa pela linha */
+  .is-empty .cal-body { opacity:.6; } /* apenas aparência */ /* [file:2] */
+
+  /* Mobile: tipografia menor e altura de linha reduzida */
+  @media (max-width: 576px) {
+    :root { --cal-row-h: 96px; } /* abaixa a altura por semana no celular */ /* [file:1] */
+    #cal-weekdays div { font-size:.8rem; } /* [file:1] */
+    .cal-daynum { font-size: .9rem; } /* [file:1] */
+    .cal-item { font-size: .72rem; } /* [file:1] */
+    .badge { font-size: .68rem; } /* [file:1] */
+  }
+
+  /* Desktop: altura um pouco maior se quiser */
+  @media (min-width: 577px) {
+    :root { --cal-row-h: 120px; } /* [file:2] */
+  }
+
+  /* Opção: se preferir rolagem interna nas células “carregadas”, habilite esta classe no grid */
+  #cal-grid.scroll-cells .cal-body {
+    overflow:auto;               /* barras se estourar */ /* [file:2] */
+    scrollbar-width: thin;
+  } /* [file:2] */
+</style>
+</head>
+<body class="bg-light">
+  <div class="container py-3">
+    <div id="cal-panel">
+      <div id="cal-head" class="d-flex justify-content-between align-items-center">
+        <div id="cal-month">Setembro 2025</div>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-outline-secondary btn-sm">Anterior</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm">Hoje</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm">Próximo</button>
+        </div>
+      </div>
+
+      <div id="cal-weekdays">
+        <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+      </div>
+
+      <div id="cal-grid" class="">
+        <!-- Placeholders antes do dia 1 -->
+        <div class="cal-cell is-empty"><div class="cal-daynum"></div><div class="cal-body"></div></div>
+        <div class="cal-cell is-empty"><div class="cal-daynum"></div><div class="cal-body"></div></div>
+        <div class="cal-cell is-empty"><div class="cal-daynum"></div><div class="cal-body"></div></div>
+
+        <!-- 1 a 4 -->
+        <div class="cal-cell"><div class="cal-daynum">1</div><div class="cal-body"><span class="cal-item text-muted">Passado</span></div></div>
+        <div class="cal-cell"><div class="cal-daynum">2</div><div class="cal-body"><span class="cal-item text-muted">Passado</span></div></div>
+        <div class="cal-cell"><div class="cal-daynum">3</div><div class="cal-body"><span class="cal-item text-muted">Passado</span></div></div>
+        <div class="cal-cell"><div class="cal-daynum">4</div><div class="cal-body"><span class="cal-item text-muted">Passado</span></div></div>
+
+        <!-- 5 a 11 -->
+        <div class="cal-cell"><div class="cal-daynum">5</div><div class="cal-body"><span class="cal-item text-muted">Passado</span></div></div>
+        <div class="cal-cell"><div class="cal-daynum">6</div><div class="cal-body"><span class="cal-item text-muted">Passado</span></div></div>
+        <div class="cal-cell"><div class="cal-daynum">7</div><div class="cal-body"><span class="cal-item text-muted">Passado</span></div></div>
+        <div class="cal-cell"><div class="cal-daynum">8</div><div class="cal-body"><span class="cal-item text-muted">Passado</span></div></div>
+        <div class="cal-cell"><div class="cal-daynum">9</div><div class="cal-body"><span class="cal-item text-muted">Passado</span></div></div>
+        <div class="cal-cell"><div class="cal-daynum">10</div><div class="cal-body"><span class="cal-item text-muted">Passado</span></div></div>
+        <div class="cal-cell"><div class="cal-daynum">11</div><div class="cal-body"><span class="cal-item text-muted">Passado</span></div></div>
+
+        <!-- 12 a 18 -->
+        <div class="cal-cell"><div class="cal-daynum">12</div><div class="cal-body"><span class="cal-item text-muted">Passado</span></div></div>
+        <div class="cal-cell"><div class="cal-daynum">13</div><div class="cal-body"><span class="cal-item text-muted">Passado</span></div></div>
+        <div class="cal-cell"><div class="cal-daynum">14</div><div class="cal-body"><span class="cal-item text-muted">Passado</span></div></div>
+        <div class="cal-cell"><div class="cal-daynum">15</div><div class="cal-body"><span class="cal-item text-muted">Passado</span></div></div>
+        <div class="cal-cell"><div class="cal-daynum">16</div><div class="cal-body"><span class="cal-item text-muted">Passado</span></div></div>
+        <div class="cal-cell"><div class="cal-daynum">17</div><div class="cal-body"><span class="cal-item text-muted">Passado</span></div></div>
+        <div class="cal-cell"><div class="cal-daynum">18</div><div class="cal-body"><span class="cal-item text-muted">Passado</span></div></div>
+
+        <!-- 19 a 25 -->
+        <div class="cal-cell"><div class="cal-daynum">19</div><div class="cal-body"><span class="cal-item text-muted">Passado</span></div></div>
+        <div class="cal-cell"><div class="cal-daynum">20</div><div class="cal-body"><span class="cal-item text-muted">Passado</span></div></div>
+        <div class="cal-cell"><div class="cal-daynum">21</div><div class="cal-body"><span class="cal-item text-muted">Passado</span></div></div>
+        <div class="cal-cell"><div class="cal-daynum">22</div><div class="cal-body"><span class="cal-item text-muted">Passado</span></div></div>
+        <div class="cal-cell"><div class="cal-daynum">23</div><div class="cal-body"><span class="cal-item text-muted">Passado</span></div></div>
+        <div class="cal-cell"><div class="cal-daynum">24</div><div class="cal-body"><span class="cal-item text-muted">Passado</span></div></div>
+        <div class="cal-cell"><div class="cal-daynum">25</div><div class="cal-body"><span class="cal-item text-muted">Passado</span></div></div>
+
+        <!-- 26 a 30 com conteúdo variável -->
+        <div class="cal-cell">
+          <div class="cal-daynum">26</div>
+          <div class="cal-body">
+            <span class="badge text-bg-secondary cal-item">2 solicitações</span>
+          </div>
+        </div>
+
+        <div class="cal-cell">
+          <div class="cal-daynum">27</div>
+          <div class="cal-body">
+            <span class="badge text-bg-secondary cal-item">3 solicitações</span>
+            <span class="cal-item">Algum texto adicional</span>
+          </div>
+        </div>
+
+        <div class="cal-cell">
+          <div class="cal-daynum">28</div>
+          <div class="cal-body">
+            <span class="badge text-bg-success cal-item">0 pessoas</span>
+            <button class="btn btn-sm btn-primary w-100 cal-item">Solicitar</button>
+          </div>
+        </div>
+
+        <div class="cal-cell">
+          <div class="cal-daynum">29</div>
+          <div class="cal-body">
+            <span class="badge text-bg-warning cal-item">5 pessoas</span>
+            <button class="btn btn-sm btn-primary w-100 cal-item">Solicitar</button>
+            <span class="cal-item">Observação longa que será truncada</span>
+          </div>
+        </div>
+
+        <div class="cal-cell">
+          <div class="cal-daynum">30</div>
+          <div class="cal-body">
+            <span class="badge text-bg-danger cal-item">6 pessoas (Lotado)</span>
+            <span class="cal-item">Sem novas solicitações</span>
+          </div>
+        </div>
+
+        <!-- Placeholders finais para fechar a grade -->
+        <div class="cal-cell is-empty"><div class="cal-daynum"></div><div class="cal-body"></div></div>
+        <div class="cal-cell is-empty"><div class="cal-daynum"></div><div class="cal-body"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"/>
+</body>
+</html>

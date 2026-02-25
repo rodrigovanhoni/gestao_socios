@@ -1,0 +1,104 @@
+/* Painel e cabeçalho */
+#cal-panel { background:#fff; border:1px solid #dee2e6; border-radius: .5rem; }
+#cal-head { padding: .75rem .75rem 0; }
+#cal-month { font-weight:600; }
+
+/* Weekdays (Dom..Sáb) */
+#cal-weekdays {
+  display: grid !important;
+  grid-template-columns: repeat(7, 1fr) !important;
+  gap: 0;
+  margin: .5rem .75rem;
+}
+#cal-weekdays div { text-align:center; font-weight:600; font-size: .9rem; }
+
+/* Grid 7 colunas com altura fixa por linha */
+:root { --cal-row-h: 120px; } /* desktop default */
+#cal-grid {
+  display: grid !important;
+  grid-template-columns: repeat(7, 1fr) !important;
+  grid-auto-rows: var(--cal-row-h);
+  border-top:1px solid #dee2e6;
+  border-left:1px solid #dee2e6;
+}
+
+/* Célula (apenas borda direita/baixo porque topo/esq estão no grid) */
+.cal-cell {
+  border-right:1px solid #dee2e6;
+  border-bottom:1px solid #dee2e6;
+  padding: 6px;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+
+/* Número do dia */
+.cal-daynum {
+  font-weight:600;
+  line-height:1;
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+  white-space:nowrap;
+}
+
+/* Conteúdo da célula */
+.cal-body {
+  overflow: hidden;
+  display:flex;
+  flex-direction:column;
+  gap: 4px;
+}
+.cal-item { font-size: 0.78rem; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.badge { font-size: .72rem; line-height:1; }
+.is-empty .cal-body { opacity:.6; }
+
+/* Mobile */
+@media (max-width: 576px) {
+  :root { --cal-row-h: 96px; }  /* altura por semana em mobile */
+
+  #cal-weekdays div { font-size:.8rem; }
+  .cal-daynum { font-size: .9rem; }
+  .cal-item { font-size: .72rem; }
+  .badge { font-size: .68rem; }
+
+  /* Ocultar botão grande e a versão desktop; usar mini + ícone */
+  #cal-grid button[data-veic-data] { display: none !important; }
+  .veic-desktop { display: none !important; }
+
+  .veic-mini { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; line-height: 1; }
+  .veic-mini .bi { font-size: 14px; }
+  .veic-mini .v-num { font-weight: 600; }
+  .veic-mini-act { border: 0; background: transparent; padding: 0; margin-left: 4px; color: #0d6efd; cursor: pointer; display: inline-flex; align-items: center; }
+  .veic-mini-act .bi { font-size: 16px; }
+
+  /* Cada linha da mini */
+  .veic-mini-line { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* Remover rótulo “Lotado” extra na célula em mobile */
+  .veic-lotado-label { display: none !important; }
+}
+
+/* Desktop: esconder mini e manter botão + badge */
+@media (min-width: 577px) {
+  .veic-mini, .veic-mini-act { display: none !important; }
+}
+
+@media (max-width: 576px) {
+  #ch-grid button[data-ch-data] { display: none !important; }
+  .ch-mini { display: inline-flex; flex-direction: column; gap: 2px; font-size: 12px; }
+  .ch-mini-act { border:0; background:transparent; color:#0d6efd; display:inline-flex; align-items:center; }
+  .ch-mini-act .bi { font-size: 16px; }
+  .dep-photo { width: 200px; height: 220px; }
+}
+@media (min-width: 577px) {
+  .ch-mini, .ch-mini-act { display: none !important; }
+  .emergencia { display: none !important; }
+}
+
+.dep-photo {
+  width: 140px;
+  height: 140px;        /* fixo, não max-height */
+  object-fit: cover;    /* corta para preencher uniformemente */
+  border-radius: .25rem;
+}
+

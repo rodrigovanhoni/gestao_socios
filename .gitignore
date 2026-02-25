@@ -1,0 +1,21 @@
+# logs e cache
+logs/
+*.log
+
+# uploads / fotos (normalmente não vai pro git)
+images/
+socios_fotos/
+uploads/
+
+# arquivos zip
+*.zip
+
+# backups
+*.bak
+
+# arquivos locais / ambiente
+.env
+*.local.php
+
+# opcional: vendor (se um dia usar composer)
+vendor/
